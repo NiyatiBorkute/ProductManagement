@@ -1,0 +1,12 @@
+services:
+  productmanagementapi:
+    build:
+      context: .
+      dockerfile: ProductManagement.API/Dockerfile
+
+    ports:
+      - "5000:8080"
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Server=host.docker.internal;Database=ProductManagementDB;Trusted_Connection=True;TrustServerCertificate=True;"
