@@ -95,6 +95,8 @@ namespace ProductManagement.Api
                         Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
                 };
             });
+            Console.WriteLine("Connection String:");
+            Console.WriteLine(builder.Configuration.GetConnectionString("DefaultConnection"));
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
